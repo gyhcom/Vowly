@@ -1,4 +1,6 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Vowly RSVP
+
+A Next.js wedding RSVP MVP with public RSVP pages, owner-token protected dashboards, Supabase storage, and CSV export.
 
 ## Getting Started
 
@@ -31,6 +33,18 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 
 ## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Required environment variables:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_publishable_key
+```
+
+Deployment checklist:
+
+1. Run `supabase-schema.sql` in the Supabase SQL Editor.
+2. Set the two Supabase environment variables in Vercel Project Settings.
+3. Deploy the app to Vercel.
+4. Create a wedding event and save the private dashboard link with `?key=...`.
+
+No authentication or payment provider is required for this MVP.

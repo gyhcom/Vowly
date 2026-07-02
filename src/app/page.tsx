@@ -1,65 +1,145 @@
-import Image from "next/image";
+import { ArrowRight, CalendarHeart, ChartNoAxesCombined, CheckCircle2, Smartphone, Sparkles } from "lucide-react";
+import { Brand } from "@/components/brand";
+import { ButtonLink, SectionShell } from "@/components/ui";
+
+const steps = [
+  {
+    icon: CalendarHeart,
+    title: "Create in minutes",
+    body: "Add the couple names, date, venue, RSVP options, and a simple visual theme.",
+  },
+  {
+    icon: Smartphone,
+    title: "Guests reply instantly",
+    body: "They open one public link on any phone. No app, account, or download required.",
+  },
+  {
+    icon: ChartNoAxesCombined,
+    title: "Track every response",
+    body: "See attendance, pending replies, meal counts, plus-ones, and messages in one place.",
+  },
+];
+
+const valueProps = [
+  "Beautiful public RSVP link",
+  "No app install for guests",
+  "One dashboard for every reply",
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <main className="min-h-screen overflow-hidden bg-ivory text-ink">
+      <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-5 sm:px-8">
+        <Brand />
+        <nav className="hidden items-center gap-7 text-sm font-medium text-ink/65 sm:flex">
+          <a href="#flow" className="hover:text-ink">
+            Flow
+          </a>
+          <a href="#preview" className="hover:text-ink">
+            Preview
+          </a>
+          <ButtonLink href="/create" className="min-h-10 px-5">
+            Start
+          </ButtonLink>
+        </nav>
+        <ButtonLink href="/create" className="min-h-10 px-5 sm:hidden">
+          Start
+        </ButtonLink>
+      </header>
+
+      <SectionShell className="grid min-h-[calc(100vh-88px)] items-center gap-12 py-8 lg:grid-cols-[1fr_0.86fr] lg:py-12">
+        <div>
+          <h1 className="max-w-3xl font-serif text-6xl font-semibold leading-[0.94] tracking-normal text-ink sm:text-7xl lg:text-8xl">
+            Beautiful wedding RSVP in 5 minutes.
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="mt-7 max-w-xl text-lg leading-8 text-ink/68">
+            Vowly helps couples publish an elegant RSVP link guests can open from any phone, then tracks every reply in one calm dashboard.
           </p>
+          <div className="mt-6 grid gap-3">
+            {valueProps.map((item) => (
+              <div key={item} className="flex items-center gap-3 text-sm font-semibold text-ink/75">
+                <CheckCircle2 size={18} className="text-sage" />
+                {item}
+              </div>
+            ))}
+          </div>
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <ButtonLink href="/create">
+              Create RSVP link
+              <ArrowRight size={16} />
+            </ButtonLink>
+            <ButtonLink href="/rsvp/demo" variant="secondary">
+              View guest RSVP
+            </ButtonLink>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div id="preview" className="relative">
+          <div className="absolute -left-8 top-10 h-44 w-44 rounded-full bg-rose/25 blur-3xl" />
+          <div className="absolute -right-10 bottom-10 h-52 w-52 rounded-full bg-sage/20 blur-3xl" />
+          <div className="relative rounded-[2.25rem] border border-champagne/35 bg-white/72 p-5 shadow-[0_28px_90px_rgba(36,33,29,0.13)]">
+            <div className="rounded-[1.75rem] border border-champagne/30 bg-ivory p-6 text-center">
+              <div className="ornament mx-auto mb-7 h-8 w-44 opacity-80" />
+              <p className="font-serif text-5xl font-semibold">Mina & Joon</p>
+              <p className="mt-3 text-sm uppercase tracking-[0.32em] text-champagne">September 19, 2026</p>
+              <div className="mx-auto my-8 h-px w-28 bg-champagne/50" />
+              <p className="text-sm leading-6 text-ink/62">
+                Join us for a garden ceremony, dinner, and a soft evening celebration.
+              </p>
+              <div className="mt-8 grid grid-cols-3 gap-2">
+                {["Attend", "Decline", "Unsure"].map((label, index) => (
+                  <div
+                    key={label}
+                    className={`rounded-2xl px-3 py-4 text-xs font-semibold ${
+                      index === 0 ? "bg-sage text-white" : "bg-white text-ink/60"
+                    }`}
+                  >
+                    {label}
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="mt-4 grid grid-cols-3 gap-3 text-center">
+              {[
+                ["84", "Invited"],
+                ["36", "Attending"],
+                ["18", "Pending"],
+              ].map(([value, label]) => (
+                <div key={label} className="rounded-2xl bg-linen/80 p-4">
+                  <p className="font-serif text-3xl font-semibold">{value}</p>
+                  <p className="mt-1 text-xs text-ink/50">{label}</p>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
-      </main>
-    </div>
+      </SectionShell>
+
+      <section id="flow" className="border-y border-champagne/25 bg-white/45 py-20">
+        <SectionShell>
+          <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+            <div>
+              <Sparkles className="mb-4 text-champagne" size={24} />
+              <h2 className="font-serif text-5xl font-semibold">One link, every answer.</h2>
+              <p className="mt-4 max-w-xl text-sm leading-6 text-ink/62">
+                The MVP focuses on the conversion path: create a wedding event, share a public guest page, and monitor responses without setup friction.
+              </p>
+            </div>
+            <ButtonLink href="/dashboard/demo" variant="secondary">
+              Open dashboard
+            </ButtonLink>
+          </div>
+          <div className="mt-10 grid gap-4 md:grid-cols-3">
+            {steps.map((step) => (
+              <article key={step.title} className="rounded-[1.5rem] border border-champagne/25 bg-ivory/70 p-6">
+                <step.icon className="text-sage" size={26} />
+                <h3 className="mt-6 font-serif text-3xl font-semibold">{step.title}</h3>
+                <p className="mt-3 text-sm leading-6 text-ink/62">{step.body}</p>
+              </article>
+            ))}
+          </div>
+        </SectionShell>
+      </section>
+    </main>
   );
 }
